@@ -188,9 +188,26 @@ html[lang="ru"] .hero h1{font-size:clamp(32px,4.8vw,54px)}
 .checks.score b{min-width:36px;text-align:right}
 .checks b.ok{color:var(--accent)}
 .card .tags{margin-top:auto}
+
+/* ambient effects: aurora glow, snowfall, terminal typing */
+body{position:relative}
+.aurora{position:absolute;inset:0 0 auto 0;height:620px;pointer-events:none;z-index:0;overflow:hidden}
+.aurora::before,.aurora::after{content:"";position:absolute;width:70vw;height:420px;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 18s ease-in-out infinite alternate}
+.aurora::before{left:-10vw;top:-160px;background:var(--accent)}
+.aurora::after{right:-15vw;top:-120px;background:#5B6CFF;opacity:.16;animation-duration:24s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,40px,0) scale(1.15)}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.wrap{position:relative;z-index:1}
+.fx-toggle{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
+.fx-toggle[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.caret{display:inline-block;width:.55em;height:1.05em;vertical-align:-2px;background:var(--code-key);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.aurora::before,.aurora::after,.caret{animation:none}#snow{display:none}}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Asosiy kontentga o‘tish</a>
 <div class="wrap">
   <nav aria-label="Asosiy menyu">
@@ -202,6 +219,7 @@ html[lang="ru"] .hero h1{font-size:clamp(32px,4.8vw,54px)}
         <li><a href="#tajriba">Tajriba</a></li>
         <li><a href="#aloqa">Aloqa</a></li>
       </ul>
+      <button class="fx-toggle" type="button" aria-pressed="true" aria-label="Qor effekti" title="Qor effekti">❄</button>
       <div class="lang" role="navigation" aria-label="Til">
         <a href="/" hreflang="uz" lang="uz" title="O‘zbekcha" aria-current="true">UZ</a>
         <a href="/ru/" hreflang="ru" lang="ru" title="Русский">RU</a>
@@ -536,5 +554,51 @@ html[lang="ru"] .hero h1{font-size:clamp(32px,4.8vw,54px)}
   <footer>© <span id="yr">2026</span> Botirjon Mahamadaliyev · Flutter developer · Namangan, O‘zbekiston</footer>
 </div>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* terminal typing */
+  var pre = document.querySelector('.hero .code pre');
+  if (pre) {
+    var caret = document.createElement('span'); caret.className='caret'; caret.setAttribute('aria-hidden','true');
+    if (!reduce) {
+      var nodes=[], w=document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) nodes.push({n:w.currentNode, t:w.currentNode.nodeValue});
+      pre.style.minHeight = pre.offsetHeight + 'px';
+      nodes.forEach(function(o){ o.n.nodeValue=''; }); pre.appendChild(caret);
+      var i=0, j=0;
+      (function step(){
+        if (i>=nodes.length) return;
+        var o=nodes[i]; j+=2; o.n.nodeValue=o.t.slice(0,j);
+        if (j>=o.t.length) { i++; j=0; }
+        setTimeout(step, 14);
+      })();
+    } else pre.appendChild(caret);
+  }
+  /* snowfall */
+  var btn = document.querySelector('.fx-toggle'), cv = document.getElementById('snow');
+  if (!cv || !btn) return;
+  var on = true; try { on = localStorage.getItem('snow') !== 'off'; } catch(e){}
+  if (reduce) on = false;
+  var ctx = cv.getContext('2d'), flakes=[], raf=0, W=0, H=0, dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function make(){ var n=Math.round(Math.min(90, W/14)); flakes=[]; for(var k=0;k<n;k++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,s:Math.random()*.5+.25,d:Math.random()*Math.PI*2}); }
+  function color(){ return getComputedStyle(document.body).color; }
+  function frame(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle=color(); ctx.globalAlpha=matchMedia('(prefers-color-scheme: dark)').matches||document.documentElement.dataset.theme==='dark'?.55:.28;
+    for (var k=0;k<flakes.length;k++){ var f=flakes[k]; f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.3;
+      if (f.y>H+4){ f.y=-4; f.x=Math.random()*W; }
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill(); }
+    raf=requestAnimationFrame(frame);
+  }
+  function set(v){ on=v; btn.setAttribute('aria-pressed', String(v)); try{localStorage.setItem('snow', v?'on':'off');}catch(e){}
+    cancelAnimationFrame(raf); ctx.clearRect(0,0,W,H); if (v){ size(); make(); frame(); } }
+  addEventListener('resize', function(){ if(on){ size(); make(); } });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) cancelAnimationFrame(raf); else if(on) frame(); });
+  btn.addEventListener('click', function(){ set(!on); });
+  set(on);
+})();
+</script>
 </body>
 </html>

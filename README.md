@@ -17,6 +17,8 @@ Har bir til alohida sahifa: `hreflang`, canonical, til bo‘yicha Open Graph va 
 | `sitemap.xml`, `robots.txt` | Google va boshqa qidiruv tizimlari uchun |
 | `og-image.png` | Telegram, LinkedIn, X’da ulashganda chiqadigan preview |
 | `favicon.svg`, `*.png`, `site.webmanifest` | Ikonkalar va PWA manifest |
+| `assets/js/motion.js` | Animatsiyalar: Lottie uchqun, salomlashish, qorbobolar, scroll paydo bo‘lishi, kartadagi yorug‘lik, progress chiziq (`prefers-reduced-motion` hurmat qilinadi) |
+| `assets/lottie/spark.json`, `assets/js/lottie_light.min.js` | O‘zimiz chizgan Lottie uchqun va lottie-web pleyeri (MIT) |
 | `.nojekyll` | GitHub Pages fayllarni o‘zgartirmasdan berishi uchun |
 
 Hech qanday build kerak emas — sof HTML/CSS, tez yuklanadi.

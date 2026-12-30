@@ -248,7 +248,7 @@ const showGift = d => {
   $('cp').classList.toggle('hide', !b); $('premCard').classList.toggle('hide', !!b); $('premCard').classList.remove('on');
   if (b){ $('cpDeal').textContent = b.d || "Yangi yil chegirmasi"; $('cpCode').textContent = b.k || ''; $('cpCopy').classList.toggle('hide', !b.k);
     $('cpTerm').textContent = b.m ? `Amal qiladi: ${b.m}` : ''; $('cpContact').textContent = b.c ? `Aloqa: ${b.c}` : ''; $('cpMsg').textContent = ''; }
-  $('mTo').textContent = d.to ? `Hurmatli ${d.to}, Yangi yilingiz muborak!` : 'Yangi yilingiz muborak!';
+  $('mTo').textContent = d.to ? `${/^hurmatli\b/i.test(d.to) ? d.to : 'Hurmatli ' + d.to}, Yangi yilingiz muborak!` : 'Yangi yilingiz muborak!';
   $('mFrom').textContent = d.from ? (d.biz ? `Hurmat bilan, ${d.from} jamoasi` : `Hurmat bilan, ${d.from}`) : '';
   $('mWish').textContent = '';
   $('mWish').dataset.full = d.wish || PRE[0];
@@ -259,7 +259,7 @@ const openGift = () => { if (opened) return; opened = true;
   $('gift').classList.add('open'); $('hint').classList.add('hide');
   const r = $('gift').getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height*.35);
   fireShow(RM?3:9);
-  $('msg').classList.add('on'); setTimeout(()=>{ $('cta').classList.add('on'); if (!$('premCard').classList.contains('hide')) $('premCard').classList.add('on'); }, 1800);
+  $('msg').classList.add('on'); setTimeout(()=>$('msg').scrollIntoView({behavior: RM?'auto':'smooth', block:'center'}), 1000); setTimeout(()=>{ $('cta').classList.add('on'); if (!$('premCard').classList.contains('hide')) $('premCard').classList.add('on'); }, 1800);
   const full = $('mWish').dataset.full; let i=0;
   if (RM){ $('mWish').textContent = full; return; }
   typer = setInterval(()=>{ $('mWish').textContent = full.slice(0, ++i); if (i>=full.length) clearInterval(typer); }, 35);

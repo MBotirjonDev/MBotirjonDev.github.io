@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yangi yil tabrigi 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 greeting card maker in Uzbek. You type your name, a friend's name and a wish, get a personal link, and the friend opens a gift box that bursts into fireworks and reveals the wish. Night sky with falling snow, gold and red colors, and a live countdown to midnight. A business mode adds a shop's name and a discount coupon for its customers, and personal cards offer a link to a Telegram Premium gift shop. Similar to e-card and wishing-website generators.">
+<meta property="og:title" content="Sizga yangi yil sovg'asi bor!">
+<meta property="og:description" content="Sovg'ani oching: salyut, qor va siz uchun yozilgan yangi yil tilagi.">
+<meta property="og:image" content="https://mbotirjondev.github.io/yangi-yil/og.png">
+<meta property="og:url" content="https://mbotirjondev.github.io/yangi-yil/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f2e;--bg2:#141b4d;--gold:#f6c453;--red:#e8394d;--ink:#f4f1ff;--mut:#b9b6dd;--card:rgba(20,27,77,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#24307a 0%,var(--bg) 60%,#05081c 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:20px 16px 40px;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1,h2{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:.2em 0}
+h1{font-size:clamp(32px,8vw,48px);font-weight:800;color:var(--gold)}
+h2{font-size:clamp(24px,6vw,32px);font-weight:700}
+p{margin:.4em 0}
+.count{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
+.count div{background:rgba(255,255,255,.08);border:1px solid rgba(246,196,83,.35);border-radius:12px;padding:6px 10px;min-width:62px}
+.count b{display:block;font:700 24px/1.1 Rubik,sans-serif;color:var(--gold)}
+.count span{font-size:12px;color:var(--mut)}
+.lbl{color:var(--mut);font-size:14px}
+.gift{width:min(72vw,280px);cursor:pointer;margin:18px 0 6px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));animation:bob 2.2s ease-in-out infinite;background:none;border:0;padding:0}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:16px}
+.gift svg{width:100%;height:auto;display:block}
+#lid{transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1.2)}
+.open #lid{transform:translate(0,-70px) rotate(-18deg)}
+.open{animation:none}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.hint{font-weight:700;color:var(--gold);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.card{background:var(--card);backdrop-filter:blur(6px);border:1px solid rgba(246,196,83,.4);border-radius:20px;padding:22px 20px;margin-top:10px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.reveal{opacity:0;transform:translateY(20px) scale(.96);transition:opacity .8s .5s,transform .8s .5s}
+.reveal.on{opacity:1;transform:none}
+.wish{font-size:19px;line-height:1.55;min-height:3em;white-space:pre-wrap}
+.sign{margin-top:12px;color:var(--gold);font-weight:700}
+.big2027{font:800 clamp(56px,18vw,96px)/1 Rubik,sans-serif;background:linear-gradient(180deg,#fff3c4,var(--gold) 55%,#c98a1c);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0}
+form{display:grid;gap:12px;text-align:start;width:100%}
+label{font-weight:700;font-size:14px;color:var(--mut)}
+input,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;margin-top:4px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px Nunito,sans-serif;background:rgba(246,196,83,.12);color:var(--ink);border:1px solid rgba(246,196,83,.45);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px Rubik,sans-serif;min-height:48px;padding:12px 20px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;width:100%}
+.pri{background:linear-gradient(180deg,#ffd76e,var(--gold));color:#2a1a00}
+.sec{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.tg{background:#2aa3e0;color:#fff}.wa{background:#25d366;color:#05301a}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.share input{font-size:13px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut);margin-top:10px}
+.hide{display:none!important}
+.coupon{border:2px dashed var(--gold);border-radius:16px;padding:16px;margin-top:12px;background:rgba(246,196,83,.08)}
+.coupon .code{font:800 30px/1.1 Rubik,sans-serif;letter-spacing:2px;color:var(--gold);margin:6px 0;word-break:break-all}
+.prem{background:linear-gradient(135deg,#7b5cff,#c34bff);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;margin:0;accent-color:var(--gold)}
+footer{margin-top:auto;padding-top:24px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.gift,.hint{animation:none}#lid,.reveal{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <p class="lbl" id="cdLbl">Yangi yilgacha qoldi</p>
+  <div class="count" id="cd"></div>
+
+  <!-- Tabrikni ochish ko'rinishi -->
+  <section id="viewGift" class="hide" style="width:100%">
+    <h2 id="gTitle">Sizga sovg'a bor</h2>
+    <p class="lbl" id="gSub"></p>
+    <button class="gift" id="gift" aria-label="Sovg'ani ochish">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <defs><linearGradient id="rb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5a6c"/><stop offset="1" stop-color="#b81d33"/></linearGradient>
+        <linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d99a22"/></linearGradient></defs>
+        <rect x="40" y="110" width="160" height="115" rx="10" fill="url(#rb)"/>
+        <rect x="108" y="110" width="24" height="115" fill="url(#gd)"/>
+        <circle cx="80" cy="160" r="5" fill="#ffd76e" opacity=".7"/><circle cx="165" cy="190" r="4" fill="#ffd76e" opacity=".6"/><circle cx="70" cy="205" r="3" fill="#fff" opacity=".6"/>
+        <g id="lid">
+          <rect x="30" y="82" width="180" height="34" rx="8" fill="url(#rb)"/>
+          <rect x="108" y="82" width="24" height="34" fill="url(#gd)"/>
+          <path d="M120 82 C 90 40, 50 52, 70 78 Z" fill="url(#gd)"/>
+          <path d="M120 82 C 150 40, 190 52, 170 78 Z" fill="url(#gd)"/>
+          <circle cx="120" cy="80" r="9" fill="#ffd76e"/>
+        </g>
+      </svg>
+    </button>
+    <p class="hint" id="hint">Ochish uchun sovg'ani bosing</p>
+
+    <div class="card reveal" id="msg" aria-live="polite">
+      <div class="big2027">2027</div>
+      <h2 id="mTo"></h2>
+      <p class="wish" id="mWish"></p>
+      <p class="sign" id="mFrom"></p>
+      <div class="coupon hide" id="cp">
+        <p style="font-weight:700" id="cpDeal"></p>
+        <div class="code" id="cpCode"></div>
+        <p class="lbl" id="cpTerm"></p>
+        <p class="lbl" id="cpContact"></p>
+        <button class="btn pri" type="button" id="cpCopy" style="margin-top:8px">Kodni nusxalash</button>
+        <p class="small" id="cpMsg"></p>
+      </div>
+      <button class="btn sec" id="again" type="button" style="margin-top:14px">Salyutni yana ko'rish</button>
+    </div>
+    <div class="card reveal" id="premCard">
+      <p style="font-weight:700">Javob sovg'asi: do'stingizga Telegram Premium yoki Stars sovg'a qiling</p>
+      <a class="btn prem" href="https://premium-dokon-bot.vercel.app" target="_blank" rel="noopener" style="margin-top:8px">Premium Do'konni ochish</a>
+      <a class="btn sec" href="https://t.me/PremiumDokonUzBot" target="_blank" rel="noopener" style="margin-top:8px">Telegram botda ko'rish</a>
+    </div>
+    <div class="card reveal" id="cta">
+      <p style="font-weight:700">Siz ham yaqinlaringizni tabriklang</p>
+      <a class="btn pri" href="#yarat" style="margin-top:8px">O'z tabrigimni yasash</a>
+    </div>
+  </section>
+
+  <!-- Tabrik yasash ko'rinishi -->
+  <section id="viewMake" style="width:100%">
+    <h1>Yangi yil tabrigi</h1>
+    <p class="lbl">Ismlarni yozing, tilak tanlang va do'stingizga havola yuboring. U sovg'ani ochganda salyut otiladi.</p>
+    <div class="card">
+      <form id="f">
+        <label class="tog"><input type="checkbox" id="biz"> Biznes uchun (mijozlarga chegirma kuponi bilan)</label>
+        <label>Kimga <span id="toHint">(do'stingiz ismi)</span><input id="to" maxlength="40" autocomplete="off" placeholder="Masalan: Dilnoza"></label>
+        <label><span id="fromLbl">Kimdan (sizning ismingiz)</span><input id="from" maxlength="40" autocomplete="off" placeholder="Masalan: Botirjon"></label>
+        <div id="bizF" class="hide" style="display:grid;gap:12px">
+          <label>Chegirma yoki sovg'a<input id="deal" maxlength="80" autocomplete="off" placeholder="Masalan: Barcha taomlarga 15% chegirma"></label>
+          <label>Kupon kodi<input id="code" maxlength="20" autocomplete="off" placeholder="Masalan: YANGI2027"></label>
+          <label>Amal qilish muddati<input id="term" maxlength="40" autocomplete="off" placeholder="Masalan: 5-yanvargacha"></label>
+          <label>Aloqa (telefon yoki Telegram)<input id="contact" maxlength="60" autocomplete="off" placeholder="Masalan: +998 90 123 45 67"></label>
+        </div>
+        <div><label for="wish">Tilak</label>
+          <div class="chips" id="chips" style="margin:6px 0"></div>
+          <textarea id="wish" maxlength="400" placeholder="Tilagingizni yozing yoki yuqoridan tanlang"></textarea>
+        </div>
+        <button class="btn pri" type="submit">Tabrikni yaratish</button>
+        <div class="row" style="margin-top:0">
+          <button class="btn sec" type="button" id="demo">Namuna</button>
+          <button class="btn sec" type="button" id="demoBiz">Biznes namunasi</button>
+        </div>
+      </form>
+      <div id="share" class="share hide" style="margin-top:16px">
+        <p style="font-weight:700">Tabrik tayyor. Havolani do'stingizga yuboring:</p>
+        <input id="link" readonly aria-label="Tabrik havolasi">
+        <div class="row">
+          <button class="btn pri" type="button" id="copy">Nusxa olish</button>
+          <a class="btn sec" id="preview" href="#">Ko'rib chiqish</a>
+        </div>
+        <div class="row">
+          <a class="btn tg" id="tg" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="small" id="copyMsg"></p>
+        <a class="btn prem hide" id="premShare" href="https://premium-dokon-bot.vercel.app" target="_blank" rel="noopener" style="margin-top:10px">Tabrik bilan Telegram Premium sovg'a qilish</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Tabrik ma'lumotlari faqat havolaning o'zida saqlanadi, hech qayerga yuborilmaydi.</footer>
+</main>
+
+<script>
+{
+const BASE = 'https://mbotirjondev.github.io/yangi-yil/';
+const PRE = [
+ "Yangi yilda xonadoningizga tinchlik, dasturxoningizga baraka, yuragingizga quvonch tilayman!",
+ "2027-yil orzularingiz ushaladigan, rejalaringiz amalga oshadigan yil bo'lsin!",
+ "Yangi yilda sog'lik sizni tark etmasin, omad har qadamda hamroh bo'lsin!",
+ "Kelayotgan yil sizga yangi imkoniyatlar, sodiq do'stlar va cheksiz ilhom olib kelsin!",
+ "Har bir kuningiz bayramdek quvonchli, har bir tongingiz yorug' bo'lsin!",
+ "Oilangiz bilan baxtli damlar ko'p bo'lsin, uyingizdan kulgi arimasin!"
+];
+const CHIP = ["Tinchlik va baraka","Orzular ushalsin","Sog'lik va omad","Yangi imkoniyatlar","Quvonchli kunlar","Oilaviy baxt"];
+const $ = i => document.getElementById(i);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- havolaga yozish: faqat harf va raqam (base62) --- */
+const A = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const enc = o => { const b = new TextEncoder().encode(JSON.stringify(o)); let n = 1n; for (const x of b) n = n*256n + BigInt(x); let s=''; while (n>0n){ s = A[Number(n%62n)] + s; n /= 62n; } return 't'+s; };
+const dec = t => { try { if (!/^t[0-9a-zA-Z]+$/.test(t)) return null; let n=0n; for (const c of t.slice(1)) { const i=A.indexOf(c); n = n*62n + BigInt(i); } const b=[]; while (n>1n){ b.unshift(Number(n%256n)); n/=256n; } if (n!==1n) return null; return JSON.parse(new TextDecoder().decode(new Uint8Array(b))); } catch(e){ return null; } };
+const pack = (t,f,w,b) => { const p = PRE.indexOf(w); const o = p>=0 ? {t,f,p} : {t,f,w}; if (b) o.b = b; return o; };
+const S = (x,n) => String(x||'').slice(0,n);
+const unpack = o => ({to:S(o.t,40), from:S(o.f,40), wish:S(o.p!=null?PRE[o.p]:o.w,400), biz: o.b && typeof o.b==='object' ? {d:S(o.b.d,80), k:S(o.b.k,20), m:S(o.b.m,40), c:S(o.b.c,60)} : null});
+const framed = (()=>{ try { return window.top !== window.self; } catch(e){ return true; } })();
+const urlFor = tok => (framed && BASE ? BASE : location.href.split('#')[0]) + '#' + tok;
+
+/* --- osmon: qor + salyut --- */
+const cv = $('sky'), cx = cv.getContext('2d');
+let W=0,H=0,DPR=Math.min(devicePixelRatio||1,2);
+const fit = () => { W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); };
+fit(); addEventListener('resize', fit);
+const snow = Array.from({length: RM?40:120}, () => ({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*2.2+.6, s:Math.random()*.6+.3, d:Math.random()*6}));
+const stars = Array.from({length:70}, () => ({x:Math.random(), y:Math.random()*.6, r:Math.random()*1.2+.2, t:Math.random()*6}));
+let parts = [], rockets = [];
+const COLS = ['#f6c453','#ff5a6c','#7ee0ff','#b48cff','#ffffff','#7dffb0'];
+const burst = (x,y) => { const c = COLS[Math.random()*COLS.length|0], c2 = COLS[Math.random()*COLS.length|0], n = RM?30:80;
+  for (let i=0;i<n;i++){ const a = Math.PI*2*i/n, v = 2+Math.random()*3.5; parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?c:c2}); } };
+const launch = (x) => rockets.push({x: x ?? W*(.2+Math.random()*.6), y:H, vy:-(9+Math.random()*3), ty:H*(.15+Math.random()*.3)});
+let show = 0;
+const fireShow = (n=8) => { show = n; let k=0; const go=()=>{ if(k++<n){ launch(); setTimeout(go, 350+Math.random()*350); } }; go(); };
+let t=0;
+const frame = () => {
+  t+=.016; cx.clearRect(0,0,W,H);
+  for (const s of stars){ cx.globalAlpha = .4+.4*Math.sin(t*2+s.t); cx.fillStyle='#fff'; cx.beginPath(); cx.arc(s.x*W,s.y*H,s.r,0,7); cx.fill(); }
+  cx.globalAlpha=1;
+  for (const r of rockets){ r.y += r.vy; r.vy += .12; cx.fillStyle='#ffe9a8'; cx.fillRect(r.x-1.5,r.y,3,10); if (r.y<=r.ty || r.vy>=0){ burst(r.x,r.y); r.dead=1; } }
+  rockets = rockets.filter(r=>!r.dead);
+  for (const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy=p.vy*.985+.05; p.l-=.011; cx.globalAlpha=Math.max(p.l,0); cx.fillStyle=p.c; cx.beginPath(); cx.arc(p.x,p.y,2.2,0,7); cx.fill(); }
+  parts = parts.filter(p=>p.l>0); cx.globalAlpha=1;
+  cx.fillStyle='rgba(255,255,255,.85)';
+  for (const f of snow){ f.y+=f.s; f.x+=Math.sin(t+f.d)*.35; if (f.y>H){ f.y=-5; f.x=Math.random()*W; } cx.beginPath(); cx.arc(f.x,f.y,f.r,0,7); cx.fill(); }
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+
+/* --- Toshkent vaqti bilan yangi yilgacha sanoq --- */
+const NY = Date.UTC(2026,11,31,19,0,0);
+const pad = n => String(n).padStart(2,'0');
+let celebrated = false;
+const tick = () => { const ms = NY - Date.now();
+  if (ms <= 0){ $('cdLbl').textContent = ''; $('cd').innerHTML = '<div><b>2027</b><span>Yangi yil keldi!</span></div>'; if(!celebrated){ celebrated=true; if (Date.now()-NY < 3600e3) fireShow(12); } return; }
+  const s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+  $('cd').innerHTML = [[d,'kun'],[pad(h),'soat'],[pad(m),'daqiqa'],[pad(x),'soniya']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+};
+tick(); setInterval(tick,1000);
+
+/* --- tilak tugmalari --- */
+$('chips').innerHTML = CHIP.map((c,i)=>`<button type="button" class="chip" data-i="${i}">${c}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b){ $('wish').value = PRE[b.dataset.i]; $('wish').dispatchEvent(new Event('input',{bubbles:true})); } });
+
+/* --- sovg'a ko'rinishi --- */
+let opened = false, typer = null;
+const showGift = d => {
+  opened = false; clearInterval(typer);
+  $('gift').classList.remove('open'); $('msg').classList.remove('on'); $('cta').classList.remove('on'); $('hint').classList.remove('hide');
+  $('gTitle').textContent = d.to ? `${d.to}, sizga sovg'a bor!` : "Sizga sovg'a bor!";
+  $('gSub').textContent = d.from ? (d.biz ? `${d.from} siz uchun yangi yil sovg'asini tayyorladi` : `${d.from} sizga yangi yil sovg'asini yubordi`) : '';
+  const b = d.biz;
+  $('cp').classList.toggle('hide', !b); $('premCard').classList.toggle('hide', !!b); $('premCard').classList.remove('on');
+  if (b){ $('cpDeal').textContent = b.d || "Yangi yil chegirmasi"; $('cpCode').textContent = b.k || ''; $('cpCopy').classList.toggle('hide', !b.k);
+    $('cpTerm').textContent = b.m ? `Amal qiladi: ${b.m}` : ''; $('cpContact').textContent = b.c ? `Aloqa: ${b.c}` : ''; $('cpMsg').textContent = ''; }
+  $('mTo').textContent = d.to ? `Hurmatli ${d.to}, Yangi yilingiz muborak!` : 'Yangi yilingiz muborak!';
+  $('mFrom').textContent = d.from ? (d.biz ? `Hurmat bilan, ${d.from} jamoasi` : `Hurmat bilan, ${d.from}`) : '';
+  $('mWish').textContent = '';
+  $('mWish').dataset.full = d.wish || PRE[0];
+  $('viewGift').classList.remove('hide'); $('viewMake').classList.add('hide');
+  scrollTo(0,0);
+};
+const openGift = () => { if (opened) return; opened = true;
+  $('gift').classList.add('open'); $('hint').classList.add('hide');
+  const r = $('gift').getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height*.35);
+  fireShow(RM?3:9);
+  $('msg').classList.add('on'); setTimeout(()=>{ $('cta').classList.add('on'); if (!$('premCard').classList.contains('hide')) $('premCard').classList.add('on'); }, 1800);
+  const full = $('mWish').dataset.full; let i=0;
+  if (RM){ $('mWish').textContent = full; return; }
+  typer = setInterval(()=>{ $('mWish').textContent = full.slice(0, ++i); if (i>=full.length) clearInterval(typer); }, 35);
+};
+$('gift').addEventListener('click', openGift);
+$('again').addEventListener('click', () => fireShow(8));
+$('cpCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('cpCode').textContent); $('cpMsg').textContent = 'Kod nusxalandi.'; } catch(e){ $('cpMsg').textContent = 'Kodni yozib oling: ' + $('cpCode').textContent; } });
+const bizUI = () => { const on = $('biz').checked; $('bizF').classList.toggle('hide', !on);
+  $('toHint').textContent = on ? "(bo'sh qolsa: Hurmatli mijoz)" : "(do'stingiz ismi)";
+  $('fromLbl').textContent = on ? 'Biznes nomi' : 'Kimdan (sizning ismingiz)';
+  $('to').placeholder = on ? 'Hurmatli mijoz' : 'Masalan: Dilnoza'; $('from').placeholder = on ? 'Masalan: Namuna Kafe' : 'Masalan: Botirjon'; };
+$('biz').addEventListener('change', bizUI);
+
+/* --- yaratish --- */
+const showMake = () => { $('viewMake').classList.remove('hide'); $('viewGift').classList.add('hide'); };
+let lastTok = '';
+$('f').addEventListener('submit', e => { e.preventDefault();
+  const isBiz = $('biz').checked;
+  const to=$('to').value.trim() || (isBiz ? 'Hurmatli mijoz' : ''), from=$('from').value.trim(), wish=$('wish').value.trim() || PRE[0];
+  if (!to){ $('to').focus(); return; }
+  if (isBiz && !from){ $('from').focus(); return; }
+  const b = isBiz ? {d:$('deal').value.trim(), k:$('code').value.trim().toUpperCase(), m:$('term').value.trim(), c:$('contact').value.trim()} : null;
+  if (b) for (const k in b) if (!b[k]) delete b[k];
+  lastTok = enc(pack(to, from, wish, b));
+  $('premShare').classList.toggle('hide', isBiz);
+  const url = urlFor(lastTok);
+  $('link').value = url; $('preview').href = '#'+lastTok;
+  const txt = isBiz ? `${from} sizga yangi yil sovg'asini tayyorladi! Ochib ko'ring:` : `${to}, senga yangi yil sovg'asi bor! Ochib ko'r:`;
+  $('tg').href = 'https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt);
+  $('wa').href = 'https://wa.me/?text='+encodeURIComponent(txt+' '+url);
+  $('copyMsg').textContent = '';
+  $('share').classList.remove('hide'); $('share').scrollIntoView({behavior: RM?'auto':'smooth', block:'center'});
+  burst(W/2, H*.3);
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('link').value); $('copyMsg').textContent = 'Havola nusxalandi.'; }
+  catch(e){ $('link').select(); $('copyMsg').textContent = 'Havolani belgilab, qo\u2018lda nusxa oling.'; }
+});
+$('demo').addEventListener('click', () => { location.hash = enc(pack("Do'stim","Botirjon",PRE[1])); });
+$('demoBiz').addEventListener('click', () => { location.hash = enc(pack("Hurmatli mijoz","Namuna Kafe","Yangi yilda dasturxoningiz to'kin, xonadoningiz baxtga to'la bo'lsin! Bayramni biz bilan nishonlang.",{d:"Yangi yil menyusiga 15% chegirma",k:"YANGI2027",m:"5-yanvargacha"})); });
+
+/* --- hash bo'yicha ko'rinish --- */
+const route = () => { const h = location.hash.slice(1); const o = h && h!=='yarat' ? dec(h) : null;
+  if (o) showGift(unpack(o)); else { showMake(); if (!h) { /* sahifa yangi ochildi */ } } };
+addEventListener('hashchange', route);
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f input,#f textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -17,7 +17,7 @@
   var hint = document.createElement('div'); hint.className = 'snowhint'; hint.textContent = HINT[0];
   play.appendChild(grab); code.appendChild(play); code.appendChild(hint);
 
-  var balls = [], held = null, raf = 0, made = 0, MAXB = 18, RMIN = 7, RMAX = 21;
+  var hintT = 0, balls = [], held = null, raf = 0, made = 0, MAXB = 18, RMIN = 7, RMAX = 21;
   var groundY = function(){ return play.clientHeight - 6; };   /* top edge of the snow cap */
 
   function el(cls){ var d = document.createElement('div'); d.className = cls; return d; }
@@ -27,7 +27,6 @@
   function start(e){
     if (!root.classList.contains('snow-on')) return;
     e.preventDefault();
-    if (!made) hint.classList.add('hide');
     if (balls.length >= MAXB) { var old = balls.shift(); if (old.man) old.man.remove(); else old.node.remove(); }
     var p = local(e);
     held = {x: p.x, y: p.y, r: RMIN, vy: 0, on: null, node: el('sball held'), t0: performance.now(), free: true};
@@ -78,7 +77,7 @@
     man.appendChild(arms); man.appendChild(scarf); man.appendChild(face);
     man.style.setProperty('--h', (acc + head.r) + 'px');
     if (!reduce) man.classList.add('pop');
-    made++; hint.textContent = HINT[1]; hint.classList.remove('hide', 'done'); void hint.offsetWidth; hint.classList.add('done');
+    made++; hint.textContent = HINT[1]; clearTimeout(hintT); hintT = setTimeout(function(){ hint.textContent = HINT[0]; }, 3000);
     try { localStorage.setItem('snowman', '1'); } catch(_){}
   }
 
@@ -115,5 +114,4 @@
   grab.addEventListener('pointerup', end);
   grab.addEventListener('pointercancel', end);
   grab.addEventListener('lostpointercapture', end);
-  try { if (localStorage.getItem('snowman') === '1') hint.classList.add('seen'); } catch(_){}
 })();

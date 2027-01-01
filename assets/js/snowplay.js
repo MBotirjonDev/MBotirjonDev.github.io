@@ -7,15 +7,15 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = (root.lang || 'uz').slice(0, 2);
   var HINT = {
-    uz: ['Qorni bosib ushlang va qorbobo yasang', 'Ajoyib! Yana bittasini yasang'],
-    en: ['Press and hold the snow to build a snowman', 'Nice! Build another one'],
-    ru: ['Зажмите снег и слепите снеговика', 'Отлично! Слепите ещё одного']
+    uz: ['↑ Qorni bosib ushlang va qorbobo yasang', 'Ajoyib! Yana bittasini yasang'],
+    en: ['↑ Press and hold the snow to build a snowman', 'Nice! Build another one'],
+    ru: ['↑ Зажмите снег и слепите снеговика', 'Отлично! Слепите ещё одного']
   }[lang] || ['Press and hold the snow to build a snowman', 'Nice! Build another one'];
 
   var play = document.createElement('div'); play.className = 'snowplay'; play.setAttribute('aria-hidden', 'true');
   var grab = document.createElement('div'); grab.className = 'snowgrab';
   var hint = document.createElement('div'); hint.className = 'snowhint'; hint.textContent = HINT[0];
-  play.appendChild(grab); play.appendChild(hint); code.appendChild(play);
+  play.appendChild(grab); code.appendChild(play); code.appendChild(hint);
 
   var balls = [], held = null, raf = 0, made = 0, MAXB = 18, RMIN = 7, RMAX = 21;
   var groundY = function(){ return play.clientHeight - 6; };   /* top edge of the snow cap */

@@ -276,12 +276,12 @@ html.snow-on .snowfolk{display:flex;align-items:flex-end;gap:6px;position:absolu
 html.snow-on .snowplay{display:block;position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:190px;pointer-events:none;z-index:5}
 .snowgrab{position:absolute;left:0;right:0;bottom:-12px;height:28px;pointer-events:auto;cursor:grab;touch-action:none}
 .snowgrab:active{cursor:grabbing}
-.snowhint{position:absolute;left:14px;bottom:18px;max-width:58%;font-family:var(--mono);font-size:11.5px;line-height:1.35;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:12px;pointer-events:none;animation:hintIn .5s cubic-bezier(.22,1,.36,1) 2.6s both}
-.snowhint.seen{display:none}
+.snowhint{position:absolute;left:14px;top:calc(100% + 12px);bottom:auto;max-width:80%;white-space:nowrap;font-family:var(--mono);font-size:11.5px;line-height:1.35;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:5px 11px;border-radius:12px;pointer-events:none;animation:hintIn .5s cubic-bezier(.22,1,.36,1) 2.6s both}
+.snowhint.seen,html:not(.snow-on) .snowhint{display:none}
 .snowhint.hide{opacity:0;transition:opacity .15s ease-in}
 .snowhint{z-index:3}
 .snowhint.done{z-index:0}
-@media (max-width:520px){.snowhint{left:10px;bottom:12px;max-width:54%;font-size:10.5px;padding:4px 9px}}
+@media (max-width:520px){.snowhint{left:10px;top:calc(100% + 10px);bottom:auto;max-width:92%;white-space:normal;font-size:10.5px;padding:4px 9px}}
 .snowhint.done{display:block;animation:hintIn .3s cubic-bezier(.22,1,.36,1) both,hintOut .35s ease-in 2.6s forwards}
 @keyframes hintIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
 @keyframes hintOut{to{opacity:0;transform:translate3d(0,4px,0)}}

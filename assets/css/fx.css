@@ -129,7 +129,7 @@ html,body{overflow-x:clip}
 .op-fab.on .op-wave{display:none}
 @keyframes opwave{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
 .op-box{position:fixed;right:20px;bottom:92px;z-index:71;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);overflow:hidden;animation:opin .26s cubic-bezier(.22,1,.36,1)}
-.op-box[hidden]{display:none}
+.op-box[hidden],.op-lead[hidden]{display:none}
 @keyframes opin{from{opacity:0;transform:translateY(12px) scale(.97);transform-origin:bottom right}}
 .op-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(140deg,rgba(79,204,171,.16),rgba(46,127,217,.12));border-bottom:1px solid var(--line)}
 .op-head b{display:block;font-size:15px}.op-head small{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
